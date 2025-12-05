@@ -1,0 +1,87 @@
+---
+export interface Props {
+  isLoggedIn?: boolean;
+}
+
+const { isLoggedIn = false } = Astro.props;
+---
+
+<section class="pt-32 pb-16 px-4 sm:px-6 lg:px-8">
+  <div class="max-w-7xl mx-auto">
+    {isLoggedIn ? (
+      <!-- Logged in state -->
+      <div class="text-center">
+        <h1 class="text-5xl md:text-6xl font-archivo font-black text-brut-black mb-8">
+          Hello, Designer! What would you like to create today?
+        </h1>
+
+        <div class="grid md:grid-cols-2 gap-6 max-w-4xl mx-auto mb-12">
+          <a href="/design/text-to-design" class="brutal-card p-8 text-center hover:scale-105 transition-transform">
+            <div class="text-4xl mb-4">📝</div>
+            <h3 class="text-2xl font-archivo font-black mb-2">Text to Design</h3>
+            <p class="font-public">Transform your ideas into stunning visuals</p>
+          </a>
+
+          <a href="/design/image-to-design" class="brutal-card p-8 text-center hover:scale-105 transition-transform">
+            <div class="text-4xl mb-4">🖼️</div>
+            <h3 class="text-2xl font-archivo font-black mb-2">Image to Design</h3>
+            <p class="font-public">Upload and enhance your images</p>
+          </a>
+        </div>
+
+        <!-- Recent Designs -->
+        <div class="mb-12">
+          <h2 class="text-3xl font-archivo font-black text-brut-black mb-6">Recent Designs</h2>
+          <div class="grid-brutal">
+            {[1, 2, 3, 4, 5, 6].map(() => (
+              <div class="brutal-card aspect-square">
+                <img src="/images/design-project-1.jpg" alt="Recent design" class="w-full h-full object-cover" />
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <!-- Recommended Templates -->
+        <div>
+          <h2 class="text-3xl font-archivo font-black text-brut-black mb-6">Recommended Templates</h2>
+          <div class="grid grid-cols-5 gap-4">
+            {[1, 2, 3, 4, 5].map(() => (
+              <div class="brutal-card aspect-square">
+                <img src="/images/template-business.jpg" alt="Template" class="w-full h-full object-cover" />
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    ) : (
+      <!-- Logged out state -->
+      <div class="text-center">
+        <h1 class="text-5xl md:text-6xl font-archivo font-black text-brut-black mb-6">
+          AI-Generated, Instantly Complete Your Next Masterpiece
+        </h1>
+        <p class="text-xl md:text-2xl font-public mb-8 max-w-3xl mx-auto">
+          Enter text or upload images, let AI build posters, social media posts, and brand visuals for you
+        </p>
+
+        <!-- YouTube Video Embed -->
+        <div class="max-w-4xl mx-auto mb-8">
+          <div class="brutal-card p-2">
+            <div class="aspect-video">
+              <iframe
+                class="w-full h-full"
+                src="https://www.youtube.com/embed/t5UjnLcTWII?start=43&rel=0"
+                title="NeoSpark Demo"
+                frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowfullscreen></iframe>
+            </div>
+          </div>
+        </div>
+
+        <a href="/email-collection" class="inline-block brutal-button-primary text-xl">
+          Start Creating for Free
+        </a>
+      </div>
+    )}
+  </div>
+</section>

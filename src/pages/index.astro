@@ -1,0 +1,27 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+import HeroSection from '../components/HeroSection.astro';
+import MarqueeBanner from '../components/MarqueeBanner.astro';
+import FeaturesSection from '../components/FeaturesSection.astro';
+import TemplatesSection from '../components/TemplatesSection.astro';
+import Footer from '../components/Footer.astro';
+
+// Import global styles
+import '../styles/global.css';
+
+// You can control the login state here
+const isLoggedIn = false;
+---
+
+<Layout title="NeoSpark - AI-Generated Design Assistant">
+  <Navigation isLoggedIn={isLoggedIn} />
+  <main>
+    <HeroSection isLoggedIn={isLoggedIn} />
+    <MarqueeBanner />
+    <FeaturesSection />
+    <TemplatesSection />
+  </main>
+
+  <Footer />
+</Layout>

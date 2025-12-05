@@ -1,0 +1,31 @@
+---
+const features = [
+  "No Code",
+  "Vector Output",
+  "Smart Layout",
+  "Copyright Safe",
+  "Real-time Preview",
+  "Batch Generation",
+  "Multi-format Export",
+  "Cloud Sync"
+];
+---
+
+<div class="bg-brut-black text-white py-4 overflow-hidden">
+  <div class="flex animate-marquee whitespace-nowrap">
+    <!-- Original set -->
+    {features.map((feature) => (
+      <>
+        <span class="text-xl font-public font-bold mx-8">{feature}</span>
+        <span class="text-2xl mx-8">•</span>
+      </>
+    ))}
+    <!-- Duplicate set for seamless loop -->
+    {features.map((feature) => (
+      <>
+        <span class="text-xl font-public font-bold mx-8">{feature}</span>
+        <span class="text-2xl mx-8">•</span>
+      </>
+    ))}
+  </div>
+</div>

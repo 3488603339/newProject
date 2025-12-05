@@ -1,0 +1,38 @@
+---
+export interface Props {
+  isLoggedIn?: boolean;
+}
+
+const { isLoggedIn = false } = Astro.props;
+---
+
+<nav class="fixed top-0 w-full bg-brut-beige border-b-2 border-brut-black z-50">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex justify-between items-center h-20">
+      <!-- Logo -->
+      <a href="/" class="flex items-center">
+        <h1 class="text-2xl font-lexend font-black text-brut-black">NEOSPARK</h1>
+      </a>
+
+      <!-- Desktop Navigation -->
+      <div class="hidden md:flex items-center space-x-8">
+      </div>
+
+      <!-- Auth Section -->
+      <div class="flex items-center space-x-4">
+        {isLoggedIn ? (
+          <div class="flex items-center space-x-3">
+            <img src="/images/cartoon-avatar.jpg" alt="User Avatar" class="w-10 h-10 rounded-full border-2 border-brut-black" />
+            <span class="font-public font-semibold">Hello, Designer!</span>
+          </div>
+        ) : (
+          <>
+            <a href="/email-collection" class="font-public font-semibold text-brut-black hover:text-brut-blue transition-colors">Login</a>
+            <a href="/email-collection" class="brutal-button-primary">Sign Up</a>
+          </>
+        )}
+      </div>
+    </div>
+  </div>
+</nav>
+

@@ -1,0 +1,44 @@
+---
+const templateCategories = [
+  { name: "Business Poster", image: "/images/template-business.jpg" },
+  { name: "Social Media", image: "/images/template-social.jpg" },
+  { name: "Brand Identity", image: "/images/template-brand.jpg" },
+  { name: "Event Banner", image: "/images/template-event.jpg" },
+  { name: "Product Showcase", image: "/images/template-product.jpg" },
+  { name: "Resume", image: "/images/template-business.jpg" },
+  { name: "Invitation", image: "/images/template-event.jpg" },
+  { name: "Flyer", image: "/images/template-flyer.jpg" }
+];
+---
+
+<section class="py-16 px-4 sm:px-6 lg:px-8 bg-brut-beige">
+  <div class="max-w-7xl mx-auto">
+    <h2 class="text-4xl md:text-5xl font-archivo font-black text-brut-black text-center mb-16">
+      Curated Template Market
+    </h2>
+
+    <div class="grid-brutal mb-12">
+      {templateCategories.map((category) => (
+        <div class="brutal-card overflow-hidden hover:scale-105 transition-transform cursor-pointer">
+          <img
+            src={category.image}
+            alt={category.name}
+            class="w-full h-48 object-cover border-b-2 border-brut-black"
+          />
+          <div class="p-4">
+            <span class="inline-block bg-brut-yellow text-brut-black text-sm font-bold px-3 py-1 mb-2">
+              Template
+            </span>
+            <h3 class="text-xl font-archivo font-black">{category.name}</h3>
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="text-center">
+      <a href="/templates" class="brutal-button-outline text-lg">
+        View More Templates
+      </a>
+    </div>
+  </div>
+</section>

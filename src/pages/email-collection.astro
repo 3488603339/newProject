@@ -1,0 +1,44 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Navigation from '../components/Navigation.astro';
+
+import '../styles/global.css';
+---
+
+<Layout title="Get Started - NeoSpark">
+  <Navigation />
+
+  <main class="min-h-screen pt-32 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-2xl mx-auto text-center">
+      <div class="brutal-card p-12">
+        <h1 class="text-4xl font-archivo font-black text-brut-black mb-6">Get Started with NeoSpark</h1>
+        <p class="text-lg font-public mb-8">Join thousands of designers creating with AI</p>
+
+        <form class="space-y-6">
+          <div>
+            <label for="email" class="block text-left font-public font-semibold mb-2">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="your@email.com"
+              class="w-full px-4 py-3 border-2 border-brut-black font-public focus:outline-none focus:border-brut-blue"
+              required
+            />
+          </div>
+
+          <button
+            type="submit"
+            class="w-full brutal-button-primary"
+          >
+            Start Creating for Free
+          </button>
+        </form>
+
+        <p class="mt-6 text-sm font-public text-gray-600">
+          By signing up, you agree to our Terms of Service and Privacy Policy
+        </p>
+      </div>
+    </div>
+  </main>
+</Layout>

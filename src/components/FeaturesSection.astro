@@ -1,0 +1,46 @@
+---
+const features = [
+  {
+    title: "Text to Poster",
+    description: "AI generates professional posters from text descriptions",
+    image: "/images/text-to-design.jpg",
+    direction: "left"
+  },
+  {
+    title: "Smart Colors",
+    description: "AI-powered color scheme suggestions based on color psychology",
+    image: "/images/smart-colors.jpg",
+    direction: "right"
+  }
+];
+---
+
+<section class="py-16 px-4 sm:px-6 lg:px-8 bg-white">
+  <div class="max-w-7xl mx-auto">
+    <h2 class="text-4xl md:text-5xl font-archivo font-black text-brut-black text-center mb-16">
+      Powerful Features, Simple Operation
+    </h2>
+
+    {features.map((feature) => (
+      <div class={`grid md:grid-cols-2 gap-12 items-center mb-20 last:mb-0 ${
+        feature.direction === "right" ? "md:grid-flow-col-dense" : ""
+      }`}>
+        <div class={feature.direction === "right" ? "md:col-start-2" : ""}>
+          <img
+            src={feature.image}
+            alt={feature.title}
+            class="w-full brutal-card"
+          />
+        </div>
+
+        <div class={feature.direction === "right" ? "md:col-start-1" : ""}>
+          <h3 class="text-3xl font-archivo font-black text-brut-black mb-4">{feature.title}</h3>
+          <p class="text-lg font-public text-brut-black mb-6">{feature.description}</p>
+          <a href="/email-collection" class="brutal-button-primary">
+            Try It Now
+          </a>
+        </div>
+      </div>
+    ))}
+  </div>
+</section>
